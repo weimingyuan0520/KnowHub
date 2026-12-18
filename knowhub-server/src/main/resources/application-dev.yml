@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    url: "jdbc:mysql://localhost:3306/knowhub?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai"
+
+    username: ${MYSQL_USERNAME:root}
+
+    password: ${MYSQL_PASSWORD}
+
+    hikari:
+      pool-name: KnowHubHikariPool
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+logging:
+  level:
+    com.knowhub: DEBUG
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
