@@ -1,0 +1,41 @@
+### 用户注册
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "knowhub001",
+  "password": "12345678",
+  "nickname": "KnowHub学习者"
+}
+
+### 03 非法用户名
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "abc",
+  "password": "Test123456",
+  "nickname": "测试用户"
+}
+
+### 04 密码过短
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "student002",
+  "password": "123",
+  "nickname": "测试用户"
+}
+
+### 05 尝试指定管理员角色
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "student003",
+  "password": "Test123456",
+  "nickname": "测试用户",
+  "role": "ADMIN",
+  "status": 0
+}

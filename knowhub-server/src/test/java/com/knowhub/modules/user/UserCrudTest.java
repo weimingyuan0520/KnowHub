@@ -153,4 +153,43 @@ class UserCrudTest {
         System.out.println("总记录数：" + result.getTotal());
         System.out.println("总页数：" + result.getPages());
     }
+
+    @Test
+    void testAutoFill() {
+
+        User user = new User();
+
+        user.setUsername("fill_" + UUID.randomUUID());
+        user.setPassword("TEST_ONLY_NOT_A_REAL_PASSWORD");
+        user.setRole("USER");
+        user.setStatus(1);
+        user.setDeleted(0);
+
+        assertNull(user.getCreateTime());
+        assertNull(user.getUpdateTime());
+
+        userMapper.insert(user);
+
+        assertNotNull(user.getCreateTime());
+        assertNotNull(user.getUpdateTime());
+
+        System.out.println(
+                "创建时间：" + user.getCreateTime()
+        );
+
+        System.out.println(
+                "更新时间：" + user.getUpdateTime()
+        );
+
+        User updateUser = new User();
+
+        updateUser.setId(user.getId());
+        updateUser.setNickname("自动填充测试");
+
+        assertNull(updateUser.getUpdateTime());
+
+        userMapper.updateById(updateUser);
+
+        assertNotNull(updateUser.getUpdateTime());
+    }
 }
