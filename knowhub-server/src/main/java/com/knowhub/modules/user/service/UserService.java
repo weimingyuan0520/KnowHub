@@ -162,5 +162,37 @@ public class UserService {
         // 6. 转换为统一分页响应
         return PageResult.from(result, this::toUserVO);
     }
+    /**
+     * 修改用户基本资料
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public UserVO updateProfile(
+            Long id,
+            UpdateUserDTO dto
+    ) {
+
+        // 1. 查询用户是否存在
+        User user = userMapper.selectById(id);
+
+        if (user == null) {
+            throw new BusinessException("用户不存在");
+        }
+
+        // 2. 创建仅包含待更新字段的实体
+        User updateUser = new User();
+
+        updateUser.setId(id);
+        updateUser.setNickname(dto.nickname().trim());
+
+        // 3. 执行更新
+        int rows = userMapper.updateById(updateUser);
+
+        if (rows == 0) {
+            throw new BusinessException("用户资料更新失败");
+        }
+
+        // 4. 查询更新后的完整用户信息
+        return getById(id);
+    }
 
 }
